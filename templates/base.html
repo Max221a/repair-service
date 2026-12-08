@@ -1,0 +1,4 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}БытСервис{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head><body>
+{% macro token() %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endmacro %}
+<header><div class="bar"><strong>БытСервис</strong>{% if session.uid %}<nav><a href="{{ url_for('registry') }}">Заявки</a><a href="{{ url_for('notices') }}">Уведомления</a>{% if session.role in ('operator','manager') %}<a href="{{ url_for('reports') }}">Отчёты</a>{% endif %}</nav><form method="post" action="{{ url_for('logout') }}">{{ token() }}<button class="light">Выйти</button></form>{% endif %}</div></header>
+<main>{% for msg in get_flashed_messages() %}<p role="status" class="notice">{{ msg }}</p>{% endfor %}{% block content %}{% endblock %}</main></body></html>

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Новая заявка · БытСервис{% endblock %}{% block content %}<a href="{{ url_for('registry') }}">← К списку</a><h1>Новая заявка</h1><section><form method="post">{{ token() }}
+<label>Номер заявки<input name="number" maxlength="40" required></label>
+{% if session.role=='operator' %}<label>Клиент и телефон<select name="client" required>{% for c in clients %}<option value="{{ c.id }}">{{ c.full_name }} · {{ c.phone }}</option>{% endfor %}</select></label><label>Согласованный срок<input type="datetime-local" name="due"></label>{% endif %}
+<label>Вид и модель техники<select name="model" required>{% for m in models %}<option value="{{ m.id }}">{{ m.name }}</option>{% endfor %}</select></label>
+<label>Тип неисправности<select name="fault">{% for f in faults %}<option value="{{ f.id }}">{{ f.name }}</option>{% endfor %}</select></label>
+<label>Описание проблемы<textarea required name="description" maxlength="4000"></textarea></label><button>Зарегистрировать</button></form></section>{% endblock %}

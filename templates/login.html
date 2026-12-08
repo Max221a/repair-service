@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% block title %}Вход · БытСервис{% endblock %}
+{% block content %}
+<section class="login">
+  <p class="eyebrow">Сервисный центр</p>
+  <h1>Вход в систему</h1>
+  <form method="post">
+    {{ token() }}
+    {% if config.DEMO_ACCOUNTS %}
+    <label>Учебная учётная запись
+      <select name="login" autocomplete="username" required autofocus>
+        <option value="operator">Оператор</option>
+        <option value="client">Клиент</option>
+        <option value="master">Основной мастер</option>
+        <option value="helper">Мастер-помощник</option>
+        <option value="manager">Менеджер по качеству</option>
+      </select>
+    </label>
+    {% else %}
+    <label>Логин<input name="login" required autofocus maxlength="80" autocomplete="username"></label>
+    {% endif %}
+    <label>Пароль<input name="password" type="password" required autocomplete="current-password"></label>
+    <button>Войти</button>
+  </form>
+</section>
+{% endblock %}
